@@ -19,16 +19,16 @@
   <meta name="author" content="江の">
   <meta name="keywords" content="">
   
-    <meta name="description" content="1.起因由于最近正在做全地形小车，为了获取小车的两个编码器电机速度，所以我便想到了使用51单片机的外部中断进行计数，于是我便操作寄存器开启了单片机的外部中断。   代码如下 123456789101112131415#include &lt;REGX52.H&gt;void Ex0_Init()&#123;		IT0 &#x3D; 1;				&#x2F;&#x2F;中断模式设置(1:下降沿触发， 0:低电平触发		EX0 &#x3D;">
+    <meta name="description" content="1.起因 由于最近正在做全地形小车，为了获取小车的两个编码器电机速度，所以我便想到了使用51单片机的外部中断进行计数，于是我便操作寄存器开启了单片机的外部中断。 代码如下 123456789101112131415#include &lt;REGX52.H&gt;void Ex0_Init()&#123;		IT0 &#x3D; 1;				&#x2F;&#x2F;中断模式设置(1:下降沿触发， 0:低电平触发		EX0">
 <meta property="og:type" content="article">
 <meta property="og:title" content="记一次51单片机外部中断问题">
 <meta property="og:url" content="http://jiangno.com/2024/11/02/24_11_2_it_problem/index.html">
 <meta property="og:site_name" content="江の博客">
-<meta property="og:description" content="1.起因由于最近正在做全地形小车，为了获取小车的两个编码器电机速度，所以我便想到了使用51单片机的外部中断进行计数，于是我便操作寄存器开启了单片机的外部中断。   代码如下 123456789101112131415#include &lt;REGX52.H&gt;void Ex0_Init()&#123;		IT0 &#x3D; 1;				&#x2F;&#x2F;中断模式设置(1:下降沿触发， 0:低电平触发		EX0 &#x3D;">
+<meta property="og:description" content="1.起因 由于最近正在做全地形小车，为了获取小车的两个编码器电机速度，所以我便想到了使用51单片机的外部中断进行计数，于是我便操作寄存器开启了单片机的外部中断。 代码如下 123456789101112131415#include &lt;REGX52.H&gt;void Ex0_Init()&#123;		IT0 &#x3D; 1;				&#x2F;&#x2F;中断模式设置(1:下降沿触发， 0:低电平触发		EX0">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://s3.bmp.ovh/imgs/2024/09/04/7bb67334095f892f.png">
 <meta property="article:published_time" content="2024-11-02T07:57:22.297Z">
-<meta property="article:modified_time" content="2024-11-02T08:15:32.986Z">
+<meta property="article:modified_time" content="2024-11-02T08:18:54.682Z">
 <meta property="article:author" content="江の">
 <meta property="article:tag" content="51单片机">
 <meta property="article:tag" content="中断">
@@ -281,25 +281,26 @@
             
               <div class="markdown-body">
                 
-                <h1 id="1-起因"><a href="#1-起因" class="headerlink" title="1.起因"></a>1.起因</h1><p>由于最近正在做全地形小车，为了获取小车的两个编码器电机速度，所以我便想到了使用51单片机的外部中断进行计数，于是我便操作寄存器开启了单片机的外部中断。  </p>
-<p>代码如下</p>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;REGX52.H&gt;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">Ex0_Init</span><span class="hljs-params">()</span><br>&#123;<br>		IT0 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//中断模式设置(1:下降沿触发， 0:低电平触发</span><br>		EX0 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//使能外部中断0</span><br>		EA = <span class="hljs-number">1</span>; 				<span class="hljs-comment">//开总中断</span><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">Ex1_Init</span><span class="hljs-params">()</span><br>&#123;<br>		IT1 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//中断模式设置(1:下降沿触发， 0:低电平触发</span><br>		EX1 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//使能外部中断1</span><br>		EA = <span class="hljs-number">1</span>; 				<span class="hljs-comment">//开总中断</span><br>&#125;<br></code></pre></td></tr></table></figure>
-
-<h1 id="2-问题"><a href="#2-问题" class="headerlink" title="2.问题"></a>2.问题</h1><p>在我开启了两个中断之后，我给下降沿低电平测试，结果发现中断0可以正常工作，中断1死活不能正常工作。于是我尝试更换了单片机芯片，仍然无法解决问题，此时我便排除了芯片问题。那么下一步我便更换了51开发板，发现仍然无法解决问题。此时我便排除了板子的电路问题。</p>
+                <h1 id="起因">1.起因</h1>
+<p>由于最近正在做全地形小车，为了获取小车的两个编码器电机速度，所以我便想到了使用51单片机的外部中断进行计数，于是我便操作寄存器开启了单片机的外部中断。</p>
+<p>代码如下 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;REGX52.H&gt;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">Ex0_Init</span><span class="hljs-params">()</span><br>&#123;<br>		IT0 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//中断模式设置(1:下降沿触发， 0:低电平触发</span><br>		EX0 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//使能外部中断0</span><br>		EA = <span class="hljs-number">1</span>; 				<span class="hljs-comment">//开总中断</span><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">Ex1_Init</span><span class="hljs-params">()</span><br>&#123;<br>		IT1 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//中断模式设置(1:下降沿触发， 0:低电平触发</span><br>		EX1 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//使能外部中断1</span><br>		EA = <span class="hljs-number">1</span>; 				<span class="hljs-comment">//开总中断</span><br>&#125;<br></code></pre></td></tr></table></figure></p>
+<h1 id="问题">2.问题</h1>
+<p>在我开启了两个中断之后，我给下降沿低电平测试，结果发现中断0可以正常工作，中断1死活不能正常工作。于是我尝试更换了单片机芯片，仍然无法解决问题，此时我便排除了芯片问题。那么下一步我便更换了51开发板，发现仍然无法解决问题。此时我便排除了板子的电路问题。</p>
 <p>那么硬件问题全部排除，最终只剩下一种可能。便是软件问题。</p>
-<h1 id="3-解决"><a href="#3-解决" class="headerlink" title="3.解决"></a>3.解决</h1><p>我便翻出stc89c52rc的文档，找出了中断1初始化的配置，如下：</p>
-<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">//External interrupt service routine</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span><br>&#123;<br>  IT1 = <span class="hljs-number">1</span>;<br>  EX1 = <span class="hljs-number">1</span>;<br>  EA = <span class="hljs-number">1</span>;<br><br>  <span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>);<br>&#125;<br></code></pre></td></tr></table></figure>
-
+<h1 id="解决">3.解决</h1>
+<p>我便翻出stc89c52rc的文档，找出了中断1初始化的配置，如下：
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-comment">//External interrupt service routine</span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">main</span><span class="hljs-params">()</span><br>&#123;<br>  IT1 = <span class="hljs-number">1</span>;<br>  EX1 = <span class="hljs-number">1</span>;<br>  EA = <span class="hljs-number">1</span>;<br><br>  <span class="hljs-keyword">while</span>(<span class="hljs-number">1</span>);<br>&#125;<br></code></pre></td></tr></table></figure></p>
 <p>寥寥几行代码，我复制粘贴然后尝试，仍然无法解决。</p>
 <p>此时，我就排除了初始化函数的问题。</p>
 <p>于是我将所有其他函数全部注释。只留下中断，发现能够正常运行！经过我的排查，在我的程序中开启了一个定时器，这个定时器隔一段时间就会运行，然后打断外部中断。</p>
 <p>到此，问题就浮出水面。</p>
 <p>我将外部中断初始化改为以下代码：</p>
 <figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs c"><span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;REGX52.H&gt;</span></span><br><br><span class="hljs-type">void</span> <span class="hljs-title function_">Ex0_Init</span><span class="hljs-params">()</span><br>&#123;<br>		IT0 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//中断模式设置(1:下降沿触发， 0:低电平触发</span><br>		EX0 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//使能外部中断0</span><br>		EA = <span class="hljs-number">1</span>; 				<span class="hljs-comment">//开总中断</span><br><br><br>		PX0 = <span class="hljs-number">1</span>;<br><br>&#125;<br><br><span class="hljs-type">void</span> <span class="hljs-title function_">Ex1_Init</span><span class="hljs-params">()</span><br>&#123;<br>		IT1 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//中断模式设置(1:下降沿触发， 0:低电平触发</span><br>		EX1 = <span class="hljs-number">1</span>;				<span class="hljs-comment">//使能外部中断1</span><br>		EA = <span class="hljs-number">1</span>; 				<span class="hljs-comment">//开总中断</span><br><br><br>		PX1 = <span class="hljs-number">1</span>;        <br>&#125;<br></code></pre></td></tr></table></figure>
-
 <p>代码中<code>px1 = 1;</code>与<code>px0 = 0;</code>为新增代码。</p>
 <p>这两句代码给外部中断配置了优先级，使其不被定时器中断打扰。程序正常运行！问题解决。</p>
-<h1 id="4-总结"><a href="#4-总结" class="headerlink" title="4.总结"></a>4.总结</h1><p><strong>在51单片机中使用多个中断时，务必考虑优先级。</strong><br><strong>在配置任何外设时，务必配置完整，使外设可控。</strong></p>
+<h1 id="总结">4.总结</h1>
+<p><strong>在51单片机中使用多个中断时，务必考虑优先级。</strong>
+<strong>在配置任何外设时，务必配置完整，使外设可控。</strong></p>
 
                 
               </div>

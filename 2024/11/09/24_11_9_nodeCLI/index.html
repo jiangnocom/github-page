@@ -19,12 +19,12 @@
   <meta name="author" content="江の">
   <meta name="keywords" content="">
   
-    <meta name="description" content="1.起因最近在写博客时要插入图片，受限于网站带宽，不可能使用上兆大小的图片，所以就需要一个程序来处理高质量的jpg，png图片，所以我便编写了一个命令行工具。此处记录如何创建node的命令行工具，并且直接调用。 示例：hwebp -i .&#x2F;yourdir 2.创建2.1初始化项目创建一个文件夹，并使用命令行工具打开（windows上）。 输入npm init -y来初始化 此时会创建以下项目此时初">
+    <meta name="description" content="1.起因 最近在写博客时要插入图片，受限于网站带宽，不可能使用上兆大小的图片，所以就需要一个程序来处理高质量的jpg，png图片，所以我便编写了一个命令行工具。此处记录如何创建node的命令行工具，并且直接调用。 示例：hwebp -i .&#x2F;yourdir 2.创建 2.1初始化项目 创建一个文件夹，并使用命令行工具打开（windows上）。  输入npm init -y来初始化 此">
 <meta property="og:type" content="article">
 <meta property="og:title" content="node编写命令行工具">
 <meta property="og:url" content="http://jiangno.com/2024/11/09/24_11_9_nodeCLI/index.html">
 <meta property="og:site_name" content="江の博客">
-<meta property="og:description" content="1.起因最近在写博客时要插入图片，受限于网站带宽，不可能使用上兆大小的图片，所以就需要一个程序来处理高质量的jpg，png图片，所以我便编写了一个命令行工具。此处记录如何创建node的命令行工具，并且直接调用。 示例：hwebp -i .&#x2F;yourdir 2.创建2.1初始化项目创建一个文件夹，并使用命令行工具打开（windows上）。 输入npm init -y来初始化 此时会创建以下项目此时初">
+<meta property="og:description" content="1.起因 最近在写博客时要插入图片，受限于网站带宽，不可能使用上兆大小的图片，所以就需要一个程序来处理高质量的jpg，png图片，所以我便编写了一个命令行工具。此处记录如何创建node的命令行工具，并且直接调用。 示例：hwebp -i .&#x2F;yourdir 2.创建 2.1初始化项目 创建一个文件夹，并使用命令行工具打开（windows上）。  输入npm init -y来初始化 此">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://s3.bmp.ovh/imgs/2024/11/09/cd0b2024f26213a1.webp">
 <meta property="article:published_time" content="2024-11-09T02:45:29.111Z">
@@ -227,7 +227,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          458 字
+          459 字
         
       </span>
     
@@ -280,19 +280,27 @@
             
               <div class="markdown-body">
                 
-                <h1 id="1-起因"><a href="#1-起因" class="headerlink" title="1.起因"></a>1.起因</h1><p>最近在写博客时要插入图片，受限于网站带宽，不可能使用上兆大小的图片，所以就需要一个程序来处理高质量的jpg，png图片，所以我便编写了一个命令行工具。此处记录如何创建node的命令行工具，并且直接调用。</p>
+                <h1 id="起因">1.起因</h1>
+<p>最近在写博客时要插入图片，受限于网站带宽，不可能使用上兆大小的图片，所以就需要一个程序来处理高质量的jpg，png图片，所以我便编写了一个命令行工具。此处记录如何创建node的命令行工具，并且直接调用。</p>
 <p>示例：<code>hwebp -i ./yourdir</code></p>
-<h1 id="2-创建"><a href="#2-创建" class="headerlink" title="2.创建"></a>2.创建</h1><h2 id="2-1初始化项目"><a href="#2-1初始化项目" class="headerlink" title="2.1初始化项目"></a>2.1初始化项目</h2><p>创建一个文件夹，并使用命令行工具打开（windows上）。<br><img src="https://s3.bmp.ovh/imgs/2024/11/09/ad2fb316346a637b.webp" srcset="/img/loading.gif" lazyload></p>
+<h1 id="创建">2.创建</h1>
+<h2 id="初始化项目">2.1初始化项目</h2>
+<p>创建一个文件夹，并使用命令行工具打开（windows上）。 <img
+src="https://s3.bmp.ovh/imgs/2024/11/09/ad2fb316346a637b.webp" srcset="/img/loading.gif" lazyload /></p>
 <p>输入<code>npm init -y</code>来初始化</p>
-<p>此时会创建以下项目<br><img src="https://s3.bmp.ovh/imgs/2024/11/09/8c2867ed155db42a.webp" srcset="/img/loading.gif" lazyload><br>此时初始化已完成。</p>
-<h2 id="2-2修改package-json"><a href="#2-2修改package-json" class="headerlink" title="2.2修改package.json"></a>2.2修改package.json</h2><p>点进去后发现以下内容</p>
-<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs JSON"><span class="hljs-punctuation">&#123;</span><br>  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;test&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;main&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;index.js&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;scripts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;test&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;</span><br>  <span class="hljs-punctuation">&#125;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;keywords&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;license&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ISC&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><br><span class="hljs-punctuation">&#125;</span><br><br></code></pre></td></tr></table></figure>
-<p>我们需要在文件的第一个大括号内加入以下代码</p>
-<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs JSON"><span class="hljs-punctuation">&#123;</span><br>...<br><span class="hljs-attr">&quot;bin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;hwebp&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;./app.js&quot;</span><br>  <span class="hljs-punctuation">&#125;</span><br>...<br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
-<p><code>bin</code>中存放的是你的命令的名字，<code>hwebp</code>就是命令名字，<code>./app.js</code>就是要执行的文件。<br>但此时我们在命令行中输入<code>hwebp -i ./yourdir</code>仍然不行，我们需要告诉操作系统，执行这个文件的程序是什么，在node中即为node.js。</p>
-<h2 id="2-3声明执行程序"><a href="#2-3声明执行程序" class="headerlink" title="2.3声明执行程序"></a>2.3声明执行程序</h2><p>打开app.js<br>若操作系统为windows，在app.js第一行加入<code>#!node</code><br>若操作系统为linux,在app.js第一行加入<code>#!/usr/bin/env node</code></p>
-<h2 id="2-4npm安装自己的命令行工具"><a href="#2-4npm安装自己的命令行工具" class="headerlink" title="2.4npm安装自己的命令行工具"></a>2.4npm安装自己的命令行工具</h2><p>此时保存好自己的修改，再次打开app.js所在文件夹的命令行，输入<code>npm link</code>就可以安装自己的工具了。</p>
-<p>接下来，随便在哪个文件夹的命令行中就可以使用自己的命令行工具了。<br><img src="https://s3.bmp.ovh/imgs/2024/11/09/7c2181b80338cedd.webp" srcset="/img/loading.gif" lazyload></p>
+<p>此时会创建以下项目 <img
+src="https://s3.bmp.ovh/imgs/2024/11/09/8c2867ed155db42a.webp" srcset="/img/loading.gif" lazyload />
+此时初始化已完成。 ## 2.2修改package.json 点进去后发现以下内容
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs JSON"><span class="hljs-punctuation">&#123;</span><br>  <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;test&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;main&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;index.js&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;scripts&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;test&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;echo \&quot;Error: no test specified\&quot; &amp;&amp; exit 1&quot;</span><br>  <span class="hljs-punctuation">&#125;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;keywords&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;author&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;license&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ISC&quot;</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;&quot;</span><br><span class="hljs-punctuation">&#125;</span><br><br></code></pre></td></tr></table></figure> 我们需要在文件的第一个大括号内加入以下代码 <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs JSON"><span class="hljs-punctuation">&#123;</span><br>...<br><span class="hljs-attr">&quot;bin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span><br>    <span class="hljs-attr">&quot;hwebp&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;./app.js&quot;</span><br>  <span class="hljs-punctuation">&#125;</span><br>...<br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+<code>bin</code>中存放的是你的命令的名字，<code>hwebp</code>就是命令名字，<code>./app.js</code>就是要执行的文件。
+但此时我们在命令行中输入<code>hwebp -i ./yourdir</code>仍然不行，我们需要告诉操作系统，执行这个文件的程序是什么，在node中即为node.js。
+## 2.3声明执行程序 打开app.js
+若操作系统为windows，在app.js第一行加入<code>#!node</code>
+若操作系统为linux,在app.js第一行加入<code>#!/usr/bin/env node</code> ##
+2.4npm安装自己的命令行工具
+此时保存好自己的修改，再次打开app.js所在文件夹的命令行，输入<code>npm link</code>就可以安装自己的工具了。</p>
+<p>接下来，随便在哪个文件夹的命令行中就可以使用自己的命令行工具了。 <img
+src="https://s3.bmp.ovh/imgs/2024/11/09/7c2181b80338cedd.webp" srcset="/img/loading.gif" lazyload /></p>
 
                 
               </div>
